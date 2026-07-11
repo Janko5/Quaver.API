@@ -245,6 +245,9 @@ namespace Quaver.API.Maps.Processors.Scoring
         /// <param name="isMine"></param>
         public override void CalculateScore(Judgement judgement, bool isLongNoteRelease = false, bool isMine = false)
         {
+            if (isMine && judgement == Judgement.Miss)
+                CountMineHit++;
+
             // Update Judgement count
             CurrentJudgements[judgement]++;
 

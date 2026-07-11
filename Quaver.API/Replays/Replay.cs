@@ -117,6 +117,11 @@ namespace Quaver.API.Replays
         public int CountMiss { get; set; }
 
         /// <summary>
+        ///     Amount of mines hit.
+        /// </summary>
+        public int CountMineHit { get; set; }
+
+        /// <summary>
         ///     The amount of times paused in the play.
         /// </summary>
         public int PauseCount { get; set; }
@@ -318,6 +323,7 @@ namespace Quaver.API.Replays
             CountGood = processor.CurrentJudgements[Judgement.Good];
             CountOkay = processor.CurrentJudgements[Judgement.Okay];
             CountMiss = processor.CurrentJudgements[Judgement.Miss];
+            CountMineHit = processor.CountMineHit;
         }
 
         /// <summary>
